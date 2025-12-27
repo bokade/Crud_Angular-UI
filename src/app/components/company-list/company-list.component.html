@@ -1,0 +1,43 @@
+<h2>Companies</h2>
+<div>
+  <input placeholder="Search Company" [(ngModel)]="companyNameSearch">
+  <input placeholder="Search Registration Number" [(ngModel)]="registrationNumberSearch">
+  <button (click)="search()">Search</button>
+</div>
+
+<table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Company Name</th>
+      <th>Registration Number</th>
+      <th>Primary Contact Name</th>
+      <th>Email</th>
+      <th>Mobile</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let company of companies; let i = index">
+      <td>{{i + 1 + pageIndex * itemsPerPage}}</td>
+      <td>{{company.companyName}}</td>
+      <td>{{company.registrationNumber}}</td>
+      <td>{{company.primaryContactFirstName}}</td>
+      <td>{{company.primaryContactEmail}}</td>
+      <td>{{company.primaryContactMobile}}</td>
+      <td>
+        <button style="color:white;background-color:blue" (click)="editCompany(company)">Edit</button>
+        <button style="color:white;background-color:red" (click)="deleteCompany(company)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div>
+  <button (click)="prevPage()">Prev</button>
+  <span>Page: {{pageIndex + 1}}</span>
+  <button (click)="nextPage()">Next</button>
+  <select [(ngModel)]="itemsPerPage" (change)="changeItemsPerPage(itemsPerPage)">
+    <option *ngFor="let c of itemsPerPageOptions" [value]="c">{{c}}</option>
+  </select>
+</div>
